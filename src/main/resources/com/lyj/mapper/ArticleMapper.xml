@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lyj.mapper.ArticleMapper">
+
+    <resultMap id="articleResultMap" type="com.lyj.pojo.Article">
+        <id column="id" property="id" />
+        <result column="title" property="title" />
+        <result column="content" property="content" />
+        <result column="category_1" property="category_1" />
+        <result column="category_2" property="category_2" />
+        <result column="release_time" property="releaseTime" />
+        <result column="view_count" property="viewCount" />
+        <result column="status" property="status" />
+    </resultMap>
+
+
+    <select id="selectAll" resultMap="articleResultMap">
+        select * from article
+    </select>
+
+    <select id="list" resultMap="articleResultMap">
+        select id, title, category_1, category_2, release_time, view_count, status
+        from article
+    ORDER BY release_time DESC
+    </select>
+
+    <select id="selectByCondition" resultMap="articleResultMap" parameterType="com.lyj.pojo.Article">
+    SELECT id, title, category_1, category_2, release_time, view_count, status
+    FROM article
+    <where>
+        <if test="title != null and title != ''">
+            AND title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="category_1 != null and category_1 != 0">
+            AND category_1 = #{category_1}
+        </if>
+        <if test="category_2 != null and category_2 != 0">
+            AND category_2 = #{category_2}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </where>
+        ORDER BY release_time DESC
+</select>
+
+
+    <delete id="deleteById" parameterType="long">
+        delete from article where id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="articleResultMap" parameterType="long">
+    select * from article where id = #{id}
+    </select>
+
+   <update id="update" parameterType="com.lyj.pojo.Article">
+    update article
+    <set>
+        <if test="title != null and title != ''">
+            title = #{title},
+        </if>
+        <if test="content != null and content != ''">
+            content = #{content},
+        </if>
+        <if test="category_1 != null and category_1 != ''">
+            category_1 = #{category_1},
+        </if>
+        <if test="category_2 != null and category_2 != ''">
+            category_2 = #{category_2},
+        </if>
+
+            release_time = #{releaseTime},
+
+        <if test="viewCount != null">
+            view_count = #{viewCount},
+        </if>
+        <if test="status != null">
+            status = #{status},
+        </if>
+    </set>
+    where id = #{id}
+
+</update>
+
+      <insert id="add" parameterType="com.lyj.pojo.Article">
+       insert into article (id, title, content, category_1, category_2, release_time, view_count, status)
+       values (#{id}, #{title}, #{content}, #{category_1}, #{category_2}, #{releaseTime}, #{viewCount}, #{status})
+   </insert>
+
+
+<!--<select id="selectByConditionOrderByReleaseTimeDesc" resultMap="articleResultMap" parameterType="com.lyj.pojo.Article">-->
+<!--    SELECT id, title, category_1, category_2, release_time, view_count, status-->
+<!--    FROM article-->
+<!--    <where>-->
+<!--        <if test="title != null and title != ''">-->
+<!--            AND title LIKE CONCAT('%', #{title}, '%')-->
+<!--        </if>-->
+<!--        <if test="category_1 != null">-->
+<!--            AND category_1 = #{category_1}-->
+<!--        </if>-->
+<!--        <if test="category_2 != null">-->
+<!--            AND category_2 = #{category_2}-->
+<!--        </if>-->
+<!--        <if test="status != null">-->
+<!--            AND status = #{status}-->
+<!--        </if>-->
+<!--    </where>-->
+<!--    ORDER BY release_time DESC-->
+<!--    <if test="limit != null">-->
+<!--            `LIMIT` #{limit}-->
+<!--        </if>-->
+<!--</select>-->
+
+    <!-- 在 ArticleMapper.xml 中添加 -->
+<select id="limitList" resultMap="articleResultMap">
+    SELECT id, title, category_1, category_2, release_time, view_count, status
+    FROM article
+    <where>
+        <if test="article.title != null and article.title != ''">
+            AND title LIKE CONCAT('%', #{article.title}, '%')
+        </if>
+        <if test="article.category_1 != null">
+            AND category_1 = #{article.category_1}
+        </if>
+        <if test="article.category_2 != null">
+            AND category_2 = #{article.category_2}
+        </if>
+        <if test="article.status != null">
+            AND status = #{article.status}
+        </if>
+    </where>
+    ORDER BY release_time DESC
+    <if test="limit != null and limit > 0">
+        LIMIT #{limit}
+    </if>
+</select>
+
+
+    <!--    <select id="selectByPageAndCondition" resultMap="administratorResultMap">-->
+    <!--        select *-->
+    <!--        from tb_brand-->
+    <!--        <where>-->
+    <!--            <if test="brand.brandName!=null and brand.brandName!='' ">-->
+    <!--                and brand_name like #{brand.brandName}-->
+    <!--            </if>-->
+
+    <!--            <if test="brand.companyName!=null and brand.companyName!='' ">-->
+    <!--                and company_name like #{brand.companyName}-->
+    <!--            </if>-->
+
+    <!--            <if test="brand.status!=null">-->
+    <!--                and status=#{brand.status}-->
+    <!--            </if>-->
+
+    <!--        </where>-->
+    <!--        limit #{begin} , #{size}-->
+    <!--    </select>-->
+
+
+
+
+</mapper>

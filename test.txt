@@ -1,0 +1,46 @@
+<%
+    int c=1;
+    for(Article art:articleList){
+        if (c==1)
+            out.print("<tr>");
+        else
+            out.print("<tr class='c1'>");
+        out.print("<td>"+art.getTitle()+"</td>");
+        out.print("<td>"+art.getCategory_1()+"</td>");
+        out.print("<td>"+art.getCategory_2()+"</td>");
+        out.print("<td>"+art.getReleaseTime()+"</td>");
+        out.print("<td>"+art.getViewCount()+"</td>");
+        out.print("<td>"+art.getStatus()+"</td>");
+        out.print("<td><a href='updateArticle.jsp?id="+art.getId()+"' >修改</a></td>");
+        out.print("<td><a href='../article.action/delete?id="+art.getId()+"' onclick='return confirmDelete()'>删除</a></td>");
+        out.print("</tr>");
+        c=c*(-1);
+    }
+%>
+
+
+  function updateArticle(){
+    simpleAJAX("POST","../article.action/update",{
+      id: document.getElementById("id").value,
+      title: document.getElementById("title").value,
+      category_1: document.getElementById("category_1").value,
+      category_2: document.getElementById("category_2").value,
+      content: document.getElementById("content").value,
+      status: document.getElementById("status").value
+    }).then(data=>{
+      // 处理响应
+      if(data==="更新成功"){
+        alert("更新成功");
+        window.location.href="main.jsp";
+      }
+      else{
+        alert("更新失败");
+      }
+    }).catch(error => console.error(error));
+
+
+  }
+
+
+
+  <p>测试内容测试内<strong>容测试内容测</strong>试内容测试内容测试内容测试内容<s><strong>1234</strong></s>abc111</p>
