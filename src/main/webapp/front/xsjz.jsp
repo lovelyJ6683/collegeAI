@@ -400,7 +400,7 @@
       当前位置：<a href="frontTest2.html">学部首页</a> > <a href="kydt.jsp">科学研究</a> > <span>学术讲座</span>
     </div>
 
-    <h1 class="page-title">教务通知</h1>
+    <h1 class="page-title">学术讲座</h1>
 
     <ul class="article-list">
       <c:forEach items="${list}" var="article">
@@ -438,9 +438,9 @@
     </div>
     <div class="footer-links">
       <p>快速导航：</p>
-      <a href="#">计算机学院(原)</a>
-      <a href="#">自动化学院(原)</a>
-      <a href="#">实验中心</a>
+      <a href="https://jsjxy.shiep.edu.cn/">计算机学院(原)</a>
+      <a href="https://zdhxy.shiep.edu.cn/">自动化学院(原)</a>
+      <a href="https://dxxy.shiep.edu.cn/">电信学院(原)</a>
     </div>
   </div>
 </footer>

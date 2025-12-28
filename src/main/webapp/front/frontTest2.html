@@ -734,7 +734,7 @@
     <div class="col-3" style="flex:1;">
       <div class="section-header">
         <span class="section-title">学生工作</span>
-        <a href="#" class="more">More +</a>
+        <a href="tzgg.jsp" class="more">More +</a>
       </div>
       <ul class="news-list" id="studentWorkList">
         <div class="loading">数据加载中...</div>
@@ -743,7 +743,7 @@
     <div class="col-3" style="flex:1;">
       <div class="section-header">
         <span class="section-title">就业信息</span>
-        <a href="#" class="more">More +</a>
+        <a href="jyfw.jsp" class="more">More +</a>
       </div>
       <ul class="news-list" id="jobList">
         <div class="loading">数据加载中...</div>
@@ -761,10 +761,9 @@
     </div>
     <div class="footer-links">
       <p>快速导航：</p>
-      <a href="#">计算机学院(原)</a>
-      <a href="#">自动化学院(原)</a>
-      <a href="#">电信学院(原)</a>
-      <a href="#">实验中心</a>
+      <a href="https://jsjxy.shiep.edu.cn/">计算机学院(原)</a>
+      <a href="https://zdhxy.shiep.edu.cn/">自动化学院(原)</a>
+      <a href="https://dxxy.shiep.edu.cn/">电信学院(原)</a>
     </div>
   </div>
 </footer>
@@ -986,17 +985,17 @@ showSlides(slideIndex);
     });
 
     // 获取学术讲座信息（假设分类ID为5）
-    fetchData('../article.action/limitList?category_1=5&limit=5&status=1', data => {
+    fetchData('../article.action/limitList?category_1=5&category_2=5&limit=5&status=1', data => {
       renderNewsList(data, 'lectureList');
     });
 
     // 获取学生工作信息（假设分类ID为6）
-    fetchData('../article.action/limitList?category_1=6&limit=3&status=1', data => {
+    fetchData('../article.action/limitList?category_1=7&limit=3&status=1', data => {
       renderNewsList(data, 'studentWorkList');
     });
 
     // 获取就业信息（假设分类ID为7）
-    fetchData('../article.action/limitList?category_1=7&limit=3&status=1', data => {
+    fetchData('../article.action/limitList?category_1=7&category_2=4&limit=3&status=1', data => {
       renderNewsList(data, 'jobList');
     });
   }
